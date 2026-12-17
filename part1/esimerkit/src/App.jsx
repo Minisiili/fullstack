@@ -1,31 +1,69 @@
-const Hello = (props) => {
+import { useState } from "react"
 
-  console.log(props)
+const Display = (props) => {
   return (
-    <div>
-      <p>
+    <div>{props.counter}</div>
+  )
+}
 
-        Hello {props.name}, you are {props.age} years old
-      </p>
-    </div>
+const Button = (props) => {
+  return (
+    <button onClick={props.onClick}>
+      {props.text}
+    </button>
   )
 }
 
 const App = () => {
-  const friends = [
-    { name: 'Leevi', age: 4 },
-    { name: 'Venla', age: 10 },
-  ]
+  const [counter, setCounter] = useState(0)
+  const [state, setState] = useState("In progress")
 
+  //const increaseByOne = () => setCounter(counter + 1)
+
+  const increaseByOne = () => {
+    console.log("Plus button clicked")
+  
+    if (counter < 100) {
+      setCounter(counter + 1)
+    }
+  }
+  const decreaseByOne = () => setCounter(counter - 1)
+  
+  const setToZero = () => setCounter(0)
+
+  //const handleClick = () => {
+   // console.log('clicked')
+  //}
+
+  /*if (counter < 10) {
+    setTimeout(
+      () => setCounter(counter + 1), 
+      1000
+    )
+  }*/
+
+  //console.log('rendering...', counter)
   return (
     <div>
-      <h1>Greetings</h1>
-      <Hello name="Maya" age={26 + 10} />
-      <p>{friends[0].name} {friends[0].age}</p>
-      <p>{friends[1].name} {friends[1].age}</p>
+      <Display counter={counter}/>
+      <div>{state}</div>
+      <Button
+        onClick={increaseByOne}
+        text='plus'
+      />
+      <Button
+        onClick={setToZero}
+        text='zero'
+      />     
+      <Button
+        onClick={decreaseByOne}
+        text='minus'
+      />     
+      <button onClick={() => setState("Completed")}> 
+        state
+      </button>
     </div>
   )
 }
 
-
-export default App
+export default App;
